@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:16
+    container_name: crediya_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: CrediYa
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ms_network
+
+  servicio1:
+    build: ./CrediYa
+    container_name: crediya_app
+    ports:
+      - "9090:8081"
+    environment:
+      ADAPTERS_R2DBC_HOST: db
+      ADAPTERS_R2DBC_PORT: 5432
+      ADAPTERS_R2DBC_DATABASE: CrediYa
+      ADAPTERS_R2DBC_SCHEMA: public
+      ADAPTERS_R2DBC_USERNAME: postgres
+      ADAPTERS_R2DBC_PASSWORD: 123456
+    depends_on:
+      - db
+    networks:
+      - ms_network
+
+  servicio2:
+    build: ./CrediYa_Solicitudes
+    container_name: crediya_app_solicitudes
+    ports:
+      - "9091:8082"
+    environment:
+      ADAPTERS_R2DBC_HOST: db
+      ADAPTERS_R2DBC_PORT: 5432
+      ADAPTERS_R2DBC_DATABASE: CrediYa
+      ADAPTERS_R2DBC_SCHEMA: public
+      ADAPTERS_R2DBC_USERNAME: postgres
+      ADAPTERS_R2DBC_PASSWORD: 123456
+    depends_on:
+      - db
+    networks:
+      - ms_network
+
+networks:
+  ms_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+
+
+
