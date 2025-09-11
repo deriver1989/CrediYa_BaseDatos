@@ -31,3 +31,13 @@ CREATE TABLE IF NOT EXISTS solicitud_credito (
     CONSTRAINT solicitud_credito_tipo_prestamo FOREIGN KEY (id_tipo_prestamo) REFERENCES tipo_prestamo (id)
 );
 
+CREATE TABLE users (
+    id UUID PRIMARY key DEFAULT gen_random_uuid(),
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    roles VARCHAR(255) NOT NULL
+);
+
+
+ALTER TABLE usuarios ADD COLUMN documento varchar(15);
+
